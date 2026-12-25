@@ -1,0 +1,15 @@
+# 构建中间产物
+build/
+*.spec
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 测试生成的临时文档
+tests/样例公文.docx
+tests/样例公文_排版结果.docx
+tests/exe_排版结果.docx
+
+# 注意: dist/*.exe 为交付产物, 需要提交, 故不忽略
