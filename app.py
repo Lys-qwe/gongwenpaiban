@@ -3,6 +3,9 @@
 
 一键把 .docx 文档按公文规范排版。
 所有按钮与界面文字均为中文。
+
+单机离线：程序不包含也不调用任何网络能力，不发起网络请求，
+文档数据只在本地读取与写出，不上传任何网络。
 """
 
 from __future__ import annotations
@@ -28,15 +31,15 @@ RULE_TEXT = (
     "公文排版规范\n"
     "──────────────────────────────────\n"
     "标题        方正小标宋简体  二号  居中\n"
-    "职务姓名    楷体-GB2312    三号  加粗居中\n"
-    "时间        Times New Roman 三号  加粗（视情况）\n"
+    "职务姓名    楷体-GB2312    三号  加粗、居中\n"
+    "时间        Times New Roman 三号  加粗（视情况）、居中\n"
     "一级标题    黑体          三号\n"
     "二级标题    楷体-GB2312    三号  加粗\n"
     "三级标题    仿宋-GB2312    三号  加粗\n"
-    "正文        仿宋-GB2312    三号\n"
+    "正文        仿宋-GB2312    三号  两端对齐、首行缩进 2 字符\n"
     "行距        固定值 28 磅\n"
-    "页边距      上 3cm / 下 2.8cm / 左 2.8cm / 右 2.8cm\n"
-    "页码        页脚外侧  宋体 四号  如 - 1 -"
+    "页面        上 3cm、下 2.8cm、左 2.8cm、右 2.8cm\n"
+    "页码        宋体 四号（14pt）  页脚外侧  形如 - 1 -"
 )
 
 STYLE = """
@@ -123,6 +126,9 @@ class MainWindow(QMainWindow):
         sub = QLabel("选择 Word 文档（.docx），自动套用公文格式规范并生成新文件。")
         sub.setStyleSheet("color: #666;")
         lay.addWidget(sub)
+        offline = QLabel("单机离线运行 · 不联网 · 不上传任何数据，文档仅在本地处理")
+        offline.setStyleSheet("color: #1f6b3a;")
+        lay.addWidget(offline)
 
         # 文件分组
         filebox = QGroupBox("文件")

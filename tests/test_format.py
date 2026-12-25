@@ -87,13 +87,17 @@ def verify():
         east, ascii_font, size, bold, align, indent = FORMATS[ptype]
         pf = p.paragraph_format
         assert abs(pf.line_spacing.pt - LINE_SPACING_PT) < 0.01, f"行距错误: {p.text}"
-        assert pf.alignment == align, f"对齐错误: {p.text}"
-        ind = p._p.find(qn("w:pPr") + "/" + qn("w:ind"))
-        # 用 xpath 风格查找
+        if align is not None:
+            assert pf.alignment == align, f"对齐错误: {p.text}"
+        else:
+            assert pf.alignment is None, f"规范未要求对齐，不应强加: {p.text}"
         pPr = p._p.find(qn("w:pPr"))
         ind = pPr.find(qn("w:ind")) if pPr is not None else None
         chars = int(ind.get(qn("w:firstLineChars"))) / 100 if ind is not None and ind.get(qn("w:firstLineChars")) else 0
-        assert chars == indent, f"缩进错误 {p.text}: {chars} != {indent}"
+        if indent is not None:
+            assert chars == indent, f"缩进错误 {p.text}: {chars} != {indent}"
+        else:
+            assert chars == 0, f"规范未要求缩进，不应强加: {p.text}"
         for run in p.runs:
             f = _font_of(run)
             assert f and f["eastAsia"] == east, f"中文字体错误 {p.text}: {f}"
@@ -101,6 +105,7 @@ def verify():
             assert f["size_pt"] == size.pt, f"字号错误 {p.text}: {f}"
             assert f["bold"] == (bold or (ptype == "date")), f"加粗错误 {p.text}: {f}"
     print("OK 逐段校验: 字体/字号/加粗/对齐/缩进/行距 全部符合规范")
+    print("OK 标题类未强加对齐/缩进, 正文为两端对齐+首行缩进2字符")
     print("OK 输出:", OUTPUT)
     return result
 

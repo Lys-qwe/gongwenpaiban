@@ -1,6 +1,7 @@
 # 构建中间产物
 build/
 *.spec
+!gongwen.spec
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -14,3 +15,6 @@ tests/exe_排版结果.docx
 
 # 二进制交付物较大, 不纳入版本库; 用 build_exe.bat 重新生成
 dist/*.exe
+
+# 本地工作日志
+.workbuddy/

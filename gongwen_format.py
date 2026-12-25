@@ -11,7 +11,7 @@
     一级标题:   黑体, 三号(16pt)
     二级标题:   楷体-GB2312, 三号(16pt), 加粗
     三级标题:   仿宋-GB2312, 三号(16pt), 加粗
-    正文:       仿宋-GB2312, 三号(16pt)
+    正文:       仿宋-GB2312, 三号(16pt), 两端对齐, 首行缩进 2 字符
     行距:       固定值 28 磅
     页边距:     上 3cm, 下 2.8cm, 左 2.8cm, 右 2.8cm
     页码:       页脚外侧, 宋体, 四号(14pt), 形如 "- 1 -"
@@ -72,15 +72,16 @@ TYPE_LABELS = {
 }
 
 # 各类型的格式定义: (中文字体, 西文字体, 字号, 是否加粗, 对齐, 首行缩进字符数)
+# 对齐/缩进为 None 表示规范未作要求，保持原文段落设置不变。
 FORMATS = {
     TITLE:   (FONT_TITLE,    FONT_TITLE, SIZE_ER_HAO,  False, WD_ALIGN_PARAGRAPH.CENTER,   0),
     AUTHOR:  (FONT_KAI,      FONT_KAI,   SIZE_SAN_HAO, True,  WD_ALIGN_PARAGRAPH.CENTER,   0),
     DATE:    (FONT_TNR,      FONT_TNR,   SIZE_SAN_HAO, True,  WD_ALIGN_PARAGRAPH.CENTER,   0),
-    H1:      (FONT_HEI,      FONT_HEI,   SIZE_SAN_HAO, False, WD_ALIGN_PARAGRAPH.JUSTIFY,  2),
-    H2:      (FONT_KAI,      FONT_KAI,   SIZE_SAN_HAO, True,  WD_ALIGN_PARAGRAPH.JUSTIFY,  2),
-    H3:      (FONT_FANGSONG, FONT_FANGSONG, SIZE_SAN_HAO, True, WD_ALIGN_PARAGRAPH.JUSTIFY, 2),
+    H1:      (FONT_HEI,      FONT_HEI,   SIZE_SAN_HAO, False, None,                         None),
+    H2:      (FONT_KAI,      FONT_KAI,   SIZE_SAN_HAO, True,  None,                         None),
+    H3:      (FONT_FANGSONG, FONT_FANGSONG, SIZE_SAN_HAO, True, None,                       None),
     BODY:    (FONT_FANGSONG, FONT_FANGSONG, SIZE_SAN_HAO, False, WD_ALIGN_PARAGRAPH.JUSTIFY, 2),
-    BLANK:   (FONT_FANGSONG, FONT_FANGSONG, SIZE_SAN_HAO, False, WD_ALIGN_PARAGRAPH.JUSTIFY, 0),
+    BLANK:   (FONT_FANGSONG, FONT_FANGSONG, SIZE_SAN_HAO, False, None,                       None),
 }
 
 # 显式标记，允许在原文中用 【标题】/【一级】 等强制指定段落类型
@@ -177,15 +178,17 @@ def set_first_line_indent_chars(paragraph, chars: int) -> None:
 
 
 def set_paragraph_format(paragraph, ptype: str) -> None:
-    """按段落类型应用段落级格式。"""
+    """按段落类型应用段落级格式（规范未要求的对齐/缩进保持原文不变）。"""
     _, _, _, _, alignment, indent_chars = FORMATS[ptype]
     pf = paragraph.paragraph_format
-    pf.alignment = alignment
+    if alignment is not None:
+        pf.alignment = alignment
     pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
     pf.line_spacing = Pt(LINE_SPACING_PT)
     pf.space_before = Pt(0)
     pf.space_after = Pt(0)
-    set_first_line_indent_chars(paragraph, indent_chars)
+    if indent_chars is not None:
+        set_first_line_indent_chars(paragraph, indent_chars)
 
 
 def set_page_margins(document) -> None:
