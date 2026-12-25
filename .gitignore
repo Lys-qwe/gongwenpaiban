@@ -12,4 +12,5 @@ tests/样例公文.docx
 tests/样例公文_排版结果.docx
 tests/exe_排版结果.docx
 
-# 注意: dist/*.exe 为交付产物, 需要提交, 故不忽略
+# 二进制交付物较大, 不纳入版本库; 用 build_exe.bat 重新生成
+dist/*.exe
